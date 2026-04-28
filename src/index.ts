@@ -6,8 +6,7 @@ import { HTTPFacilitatorClient, type RoutesConfig } from "@x402/core/server";
 import type { Network } from "@x402/core/types";
 
 const PORT = Number(process.env.PORT ?? 3000);
-const FACILITATOR_URL =
-  process.env.FACILITATOR_URL ?? "https://rescontre-production.up.railway.app";
+const FACILITATOR_URL = process.env.FACILITATOR_URL ?? "http://localhost:3000";
 const NETWORK = (process.env.NETWORK ?? "eip155:84532") as Network;
 const ASSET =
   process.env.ASSET ?? "0x036CbD53842c5426634e7929541eC2318f3dCF7e";

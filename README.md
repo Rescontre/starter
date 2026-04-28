@@ -17,10 +17,10 @@ Test the unpaid path:
 
 ```bash
 curl -i http://localhost:3000/paid
-# → 402 Payment Required, body lists payment requirements
+# → 402 Payment Required, headers carry the payment requirements
 ```
 
-A paying client (e.g. an agent using `@x402/fetch`) hits the same URL with a `PAYMENT-SIGNATURE` header. The middleware verifies and settles via the configured facilitator, then your handler runs.
+A paying client (e.g. an agent using `@x402/fetch`) hits the same URL with a `PAYMENT-SIGNATURE` header. With a valid header you get a `200` and your handler's response — the middleware has already verified and settled via the facilitator before your code runs.
 
 ## How it fits together
 
@@ -36,14 +36,14 @@ client ─── GET /paid ─────────────────�
                                         on-chain settlement)
 ```
 
-`@x402/express` does the 402 dance. Rescontre nets the obligations across the bilateral ledger and only settles the net on-chain.
+`@x402/express` does the 402 dance. If you and another operator are calling each other's APIs, Rescontre offsets the obligations — 100 payments might settle as 1 on-chain transfer.
 
 ## Configuration
 
 | Env | Default | Description |
 |---|---|---|
 | `PORT` | `3000` | HTTP port |
-| `FACILITATOR_URL` | `https://rescontre-production.up.railway.app` | x402 facilitator endpoint |
+| `FACILITATOR_URL` | `http://localhost:3000` | x402 facilitator endpoint. Run [Rescontre](https://github.com/Rescontre/Rescontre) locally, or point at a hosted one. |
 | `NETWORK` | `eip155:84532` | CAIP-2 network ID (Base Sepolia) |
 | `ASSET` | USDC on Base Sepolia | ERC-20 contract address |
 | `PRICE` | `1000` | Atomic units of `ASSET` per request (1000 = $0.001 USDC) |
