@@ -5,7 +5,7 @@ import { ExactEvmScheme } from "@x402/evm/exact/server";
 import { HTTPFacilitatorClient, type RoutesConfig } from "@x402/core/server";
 import type { Network } from "@x402/core/types";
 
-const PORT = Number(process.env.PORT ?? 3000);
+const PORT = Number(process.env.PORT ?? 8080);
 const FACILITATOR_URL = process.env.FACILITATOR_URL ?? "http://localhost:3000";
 const NETWORK = (process.env.NETWORK ?? "eip155:84532") as Network;
 const ASSET =

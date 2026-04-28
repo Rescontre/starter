@@ -6,6 +6,8 @@ Standard `@x402/express` middleware — Rescontre is wired in as the facilitator
 
 ## Quickstart
 
+A facilitator must be reachable at `FACILITATOR_URL` before this server starts (it pulls supported payment kinds from `/supported` on boot). Run [Rescontre](https://github.com/Rescontre/Rescontre) locally on `:3000`, or override `FACILITATOR_URL` in `.env` to point at a hosted one.
+
 ```bash
 npm install
 cp .env.example .env
@@ -16,7 +18,7 @@ npm run dev
 Test the unpaid path:
 
 ```bash
-curl -i http://localhost:3000/paid
+curl -i http://localhost:8080/paid
 # → 402 Payment Required, headers carry the payment requirements
 ```
 
@@ -42,7 +44,7 @@ client ─── GET /paid ─────────────────�
 
 | Env | Default | Description |
 |---|---|---|
-| `PORT` | `3000` | HTTP port |
+| `PORT` | `8080` | HTTP port (kept off `3000` so a local Rescontre can take it) |
 | `FACILITATOR_URL` | `http://localhost:3000` | x402 facilitator endpoint. Run [Rescontre](https://github.com/Rescontre/Rescontre) locally, or point at a hosted one. |
 | `NETWORK` | `eip155:84532` | CAIP-2 network ID (Base Sepolia) |
 | `ASSET` | USDC on Base Sepolia | ERC-20 contract address |
